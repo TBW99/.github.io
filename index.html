@@ -84,7 +84,8 @@ body{--bg:#0b1e3a;--ink:#0d2b4d;--mut:#3f6a8f;--paper:#e6f7ff;--paper2:#bfe9ff;-
 .frRow.hl{background:#fff6c7;box-shadow:0 0 0 3px #e8b923;animation:frBlink 1s steps(2) 3}
 @keyframes frBlink{50%{background:#ffe680}}
 @media(max-width:560px){.frRow{grid-template-columns:40px minmax(0,1fr)}.frActs{grid-column:1/-1;justify-content:flex-start}}
-@media(max-width:899px){.frCol{display:contents}.frCol>.frCard:nth-child(1){order:1}.frListC{order:2}.frCol>.frCard:nth-child(2){order:3}.frCol>.frCard:nth-child(3){order:4}}
+@media(max-width:899px){.frCol{display:contents}.frCol>.frCard:nth-child(1){order:1}.frRight{order:2}.frCol>.frCard:nth-child(2){order:3}}
+.frRight .frCard:first-child{margin-top:8px}
 
 </style>
 </head>
@@ -116,12 +117,6 @@ body{--bg:#0b1e3a;--ink:#0d2b4d;--mut:#3f6a8f;--paper:#e6f7ff;--paper2:#bfe9ff;-
           </form>
           <div class="frMsg" id="frMsg" role="status"></div>
         </section>
-        <section class="frCard" aria-labelledby="frNfcH">
-          <strong class="frT" id="frNfcH">❄ NFC-Tags</strong>
-          <div class="fzBtns"><button class="fzBtn s" id="frScan" type="button">Tag scannen</button><button class="fzBtn d" id="frWipe" type="button">Tag leeren</button></div>
-          <div class="frMu" id="frNfcState"></div>
-          <div class="frAlt" id="frAlt" hidden><p><b>NFC ist hier gesperrt.</b> Öffne die Gefrierliste direkt in Chrome auf dem Android-Gerät (nicht eingebettet in einer anderen Seite).</p></div>
-        </section>
         <section class="frCard" aria-labelledby="frBkH">
           <strong class="frT" id="frBkH">❄ Notfall-Backup</strong>
           <div class="frMu">Speichert die komplette Liste als Datei auf dem Gerät. Im Notfall wieder einspielen – bestehende Einträge werden nicht doppelt angelegt.</div>
@@ -130,6 +125,14 @@ body{--bg:#0b1e3a;--ink:#0d2b4d;--mut:#3f6a8f;--paper:#e6f7ff;--paper2:#bfe9ff;-
           <div class="frMu" id="frBmsg" role="status"></div>
         </section>
       </div>
+      <div class="frRight">
+        <section class="frCard" aria-labelledby="frNfcH">
+          <strong class="frT" id="frNfcH">❄ NFC-Tags</strong>
+          <div class="fzBtns"><button class="fzBtn s" id="frScan" type="button">Tag scannen</button><button class="fzBtn d" id="frWipe" type="button">Tag leeren</button></div>
+          <div class="frMu" id="frNfcState"></div>
+          <div class="frMsg" id="frNfcMsg" role="status"></div>
+          <div class="frAlt" id="frAlt" hidden><p><b>NFC ist hier gesperrt.</b> Öffne die Gefrierliste direkt in Chrome auf dem Android-Gerät (nicht eingebettet in einer anderen Seite).</p></div>
+        </section>
       <section class="frCard frListC" aria-labelledby="frListH">
         <strong class="frT" id="frListH">❄ Was liegt im Eisfach?</strong>
         <input id="frQ" placeholder="Suchen …" autocomplete="off" aria-label="Gefrierliste durchsuchen">
@@ -137,6 +140,7 @@ body{--bg:#0b1e3a;--ink:#0d2b4d;--mut:#3f6a8f;--paper:#e6f7ff;--paper2:#bfe9ff;-
         <div id="frList"><div class="frMu">Lade Gefrierliste …</div></div>
         <div class="who frMu"><span id="who"></span><button class="fzBtn s sm" id="signout" type="button">Abmelden</button></div>
       </section>
+      </div>
     </div>
   </div>
   </div>
@@ -184,7 +188,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
     $('frAlt').hidden=!(hasApi&&nfcBlocked);
     $('frNfcState').textContent=!hasApi?'NFC gibt es nur in Chrome auf Android-Geräten. Hier kannst du die Liste ansehen und bearbeiten.':nfcBlocked?'':'NFC bereit. Tag ans Gerät halten, sobald du dazu aufgefordert wirst.';
     draw()}
-  function nfcFail(e,what){const n=e&&e.name;
+  function nfcFail(e,what){const n=e&&e.name;const msg=(t,c)=>{const m=$(what==='Schreiben'?'frMsg':'frNfcMsg');m.textContent=t;m.className='frMsg'+(c?' '+c:'')};
     if(n==='NotAllowedError'||n==='SecurityError'||n==='NotSupportedError'){
       if(/top-level|frame|policy|not allowed in this document/i.test(errt(e))||n==='SecurityError'){nfcBlocked=true;nfcUi();msg('NFC ist in dieser Ansicht gesperrt – siehe Hinweis bei „NFC-Tags“.','err');return}
       msg(what+': NFC-Berechtigung wurde nicht erteilt.','err');return}
@@ -240,22 +244,23 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
   $('frForm').onsubmit=e=>{e.preventDefault();saveEntry(false)};
   $('frSaveTag').onclick=()=>saveEntry(true);
 
+  const nmsg=(t,c)=>{const m=$('frNfcMsg');m.textContent=t;m.className='frMsg'+(c?' '+c:'')};
   /* Tag scannen / leeren */
   let scanner=null;
   $('frScan').onclick=async()=>{
-    try{msg('Tag ans Gerät halten …');
+    try{nmsg('Tag ans Gerät halten …');
       if(!scanner){scanner=new NDEFReader();
         scanner.onreading=ev=>{let txt='';for(const r of ev.message.records)if(r.recordType==='text'){try{txt=new TextDecoder(r.encoding||'utf-8').decode(r.data)}catch(_){}}
-          if(!txt){msg('Tag ist leer oder enthält keinen Text.');return}
+          if(!txt){nmsg('Tag ist leer oder enthält keinen Text.');return}
           const p=txt.split('|');hl=p[0];$('frQ').value='';draw();
           const f=items.find(x=>x.id===hl);
-          msg(f?'Gefunden: '+f.name+(f.date?' ('+fmt(f.date)+')':''):'Tag: '+(p[1]||txt)+' – nicht in der Liste.','ok');
-          const row=$('frList').querySelector('.frRow.hl');if(row)row.scrollIntoView({block:'center',behavior:'smooth'})};
-        scanner.onreadingerror=()=>msg('Tag konnte nicht gelesen werden.','err')}
+          nmsg(f?'Gefunden: '+f.name+(f.date?' ('+fmt(f.date)+')':''):'Tag: '+(p[1]||txt)+' – nicht in der Liste.','ok');
+          requestAnimationFrame(()=>{const row=$('frList').querySelector('.frRow.hl');if(row){row.scrollIntoView({block:'center',behavior:'smooth'});row.classList.remove('hl');void row.offsetWidth;row.classList.add('hl')}})};
+        scanner.onreadingerror=()=>nmsg('Tag konnte nicht gelesen werden.','err')}
       await scanner.scan()}
     catch(e){scanner=null;nfcFail(e,'Scannen')}};
   $('frWipe').onclick=async()=>{
-    try{msg('Tag zum Leeren ans Gerät halten …');await new NDEFReader().write({records:[{recordType:'empty'}]});msg('Tag geleert.','ok')}
+    try{nmsg('Tag zum Leeren ans Gerät halten …');await new NDEFReader().write({records:[{recordType:'empty'}]});nmsg('Tag geleert.','ok')}
     catch(e){nfcFail(e,'Leeren')}};
 
   /* Notfall-Backup (gleiches Format wie die alte Gefrierliste) */

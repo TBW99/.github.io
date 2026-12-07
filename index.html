@@ -2,118 +2,144 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gefrierliste</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
-:root{
-  --night:#0b1e3a;--night2:#12305a;
-  --ice:#e6f7ff;--ice2:#bfe9ff;--ice3:#7fd0f5;--deep:#2b6fa8;--ink:#0d2b4d;
-  --mu:#3f6a8f;--ok:#1b7f5a;--er:#c0392b;--px:4px;
-  color-scheme:light
-}
-*{box-sizing:border-box}
-html{background:var(--night)}
-body{margin:0;min-height:100vh;color:var(--ink);font:22px/1.15 "VT323",ui-monospace,monospace;
-  background:
-   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' shape-rendering='crispEdges'%3E%3Cg fill='%23ffffff'%3E%3Crect x='10' y='14' width='3' height='3'/%3E%3Crect x='70' y='40' width='3' height='3' opacity='.7'/%3E%3Crect x='40' y='90' width='3' height='3' opacity='.5'/%3E%3Crect x='100' y='70' width='3' height='3'/%3E%3Crect x='25' y='60' width='2' height='2' opacity='.6'/%3E%3Crect x='90' y='10' width='2' height='2' opacity='.8'/%3E%3C/g%3E%3C/svg%3E"),
-   linear-gradient(var(--night),var(--night2));
-  background-attachment:fixed;animation:snow 18s linear infinite;
-  image-rendering:pixelated}
-@keyframes snow{from{background-position:0 0,0 0}to{background-position:40px 120px,0 0}}
-@media(prefers-reduced-motion:reduce){body{animation:none}}
-main{max-width:640px;margin:0 auto;padding:18px 14px 40px}
-header{display:flex;align-items:center;gap:12px;margin:6px 0 18px}
-header svg{width:44px;height:44px;flex:none;filter:drop-shadow(0 0 6px #7fd0f5aa)}
-h1{font:16px/1.4 "Press Start 2P",monospace;color:var(--ice);margin:0;letter-spacing:1px;
-  text-shadow:3px 3px 0 var(--deep)}
-h1 small{display:block;font:20px "VT323",monospace;color:var(--ice3);letter-spacing:0;text-shadow:none}
-.card{position:relative;background:var(--ice);padding:18px 14px 14px;margin:0 6px 26px;
-  box-shadow:
-   0 calc(-1*var(--px)) 0 0 var(--ink),0 var(--px) 0 0 var(--ink),
-   calc(-1*var(--px)) 0 0 0 var(--ink),var(--px) 0 0 0 var(--ink),
-   inset var(--px) var(--px) 0 0 #fff,inset calc(-1*var(--px)) calc(-1*var(--px)) 0 0 var(--ice2),
-   calc(2*var(--px)) calc(3*var(--px)) 0 0 #00000055}
-.card::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='14' shape-rendering='crispEdges'%3E%3Cg fill='%23bfe9ff'%3E%3Crect x='2' y='0' width='8' height='4'/%3E%3Crect x='4' y='4' width='4' height='4'/%3E%3Crect x='4' y='8' width='2' height='4'/%3E%3Crect x='16' y='0' width='10' height='4'/%3E%3Crect x='18' y='4' width='6' height='3'/%3E%3Crect x='20' y='7' width='2' height='3'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Crect x='4' y='0' width='2' height='4'/%3E%3Crect x='18' y='0' width='2' height='4'/%3E%3C/g%3E%3C/svg%3E") repeat-x;
-  image-rendering:pixelated}
-.card strong.t{display:block;font:11px/1.5 "Press Start 2P",monospace;color:var(--deep);margin-bottom:6px}
-label{display:block;font-size:20px;color:var(--mu);margin:10px 0 4px}
-input{width:100%;padding:8px 10px;border:0;background:#fff;color:var(--ink);font:22px "VT323",monospace;
-  box-shadow:inset 0 0 0 3px var(--ice3),inset 3px 3px 0 3px #00000014;outline:none;border-radius:0}
-input:focus{box-shadow:inset 0 0 0 3px var(--deep)}
-input[type=date]{min-height:44px}
-button{font:10px/1.4 "Press Start 2P",monospace;padding:12px 12px 10px;margin:12px 10px 4px 0;cursor:pointer;
-  border:0;border-radius:0;color:#fff;background:var(--deep);
-  box-shadow:0 0 0 3px var(--ink),inset -3px -3px 0 #1a4d7a,inset 3px 3px 0 #5fa3d8,4px 4px 0 3px #00000040;
-  transition:transform .05s}
-button:active:not(:disabled){transform:translate(3px,3px);box-shadow:0 0 0 3px var(--ink),inset 3px 3px 0 #1a4d7a,1px 1px 0 3px #00000040}
-button.s{background:var(--ice2);color:var(--ink);box-shadow:0 0 0 3px var(--ink),inset -3px -3px 0 var(--ice3),inset 3px 3px 0 #fff,4px 4px 0 3px #00000040}
-button.d{background:#ffd9d4;color:var(--er);box-shadow:0 0 0 3px var(--er),inset -3px -3px 0 #f2a59c,inset 3px 3px 0 #fff,4px 4px 0 3px #00000040}
-button:disabled{opacity:.45;cursor:not-allowed}
-.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 4px;
-  border-top:3px dashed var(--ice2)}
-.row:first-child{border-top:0}
-.row strong{font-size:24px;font-weight:normal;display:flex;align-items:center;gap:8px}
-.row strong::before{content:"";width:14px;height:14px;flex:none;background:var(--ice3);
-  box-shadow:inset 3px 3px 0 #fff,inset -3px -3px 0 var(--deep)}
-.row.hl{background:#fff6c7;box-shadow:0 0 0 3px #e8b923;animation:blink 1s steps(2) 3}
-@keyframes blink{50%{background:#ffe680}}
-.mu{color:var(--mu);font-size:20px}
-#msg,#bmsg{min-height:24px;font-size:20px;margin:8px 0 0}
-.ok{color:var(--ok)}.err{color:var(--er)}
-.acts{display:flex;flex-wrap:wrap;justify-content:flex-end}
-.acts button{font-size:8px;padding:9px 8px 7px;margin:6px 0 4px 10px}
-.hide{display:none}
-#q{margin-bottom:4px}
-::selection{background:var(--ice3)}
+/* VOICE: gemütlich-magisch, Eiskeller unter dem Hexenturm
+   IDEA: der Gefrierschrank-Raum aus „Unser Grimoire“ als eigene Seite
+   PICTURE: Pixel-Eiskeller mit Eisschrank, Kühltruhe, Katze, Jan und Dina
+   COLOUR and TYPE: Nachtblau, Eis, Frostblau; Press Start 2P + VT323
+   LAYOUT: Tablet: Eingabe links, Liste rechts; Handy: Eingabe, Liste, NFC, Backup */
+*{box-sizing:border-box;min-width:0}
+html{background:#0b1e3a}
+body{margin:0;min-height:100vh;font:21px/1.2 VT323,ui-monospace,monospace;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:0}
+input{min-height:44px;border:0;border-radius:0;padding:6px 10px;width:100%}
+[hidden]{display:none!important}
+button:focus-visible,a:focus-visible{outline:4px dashed #7fd0f5;outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:16px max(4vw,16px) 60px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;background:#e6f7ff;color:#0d2b4d;text-decoration:none;font-size:20px;box-shadow:inset -3px -3px 0 #7fd0f5,inset 3px 3px 0 #fff,0 0 0 2px #0d2b4d}
+.back:active{transform:translate(2px,2px)}
+.scene{position:relative;aspect-ratio:240/64;max-height:320px;min-height:120px;width:calc(100% - 8px);overflow:hidden;margin:14px 4px 6px}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.sceneT{position:absolute;left:12px;bottom:10px;margin:0;font:400 clamp(14px,2.6vw,24px)/1.3 "Press Start 2P",monospace;color:#e6f7ff;padding:6px 10px}
+.blink{animation:tw 3s steps(2) infinite}@keyframes tw{50%{opacity:.35}}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:36px;font-size:17px;padding:4px 12px;margin:4px}
+.who{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Eiskeller (Gefrierschrank) – Grimoire-Pixelrahmen + Eis-Thema der Gefrierliste */
+body{--bg:#0b1e3a;--ink:#0d2b4d;--mut:#3f6a8f;--paper:#e6f7ff;--paper2:#bfe9ff;--frame:#0d2b4d;--grass:#2b6fa8;--sun:#7fd0f5;--sunInk:#0d2b4d;color:#e6f7ff;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' shape-rendering='crispEdges'%3E%3Cg fill='%23ffffff'%3E%3Crect x='10' y='14' width='3' height='3'/%3E%3Crect x='70' y='40' width='3' height='3' opacity='.7'/%3E%3Crect x='40' y='90' width='3' height='3' opacity='.5'/%3E%3Crect x='100' y='70' width='3' height='3'/%3E%3Crect x='25' y='60' width='2' height='2' opacity='.6'/%3E%3Crect x='90' y='10' width='2' height='2' opacity='.8'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(#0b1e3a,#12305a);
+ background-attachment:fixed;animation:frSnow 18s linear infinite}
+@keyframes frSnow{from{background-position:0 0,0 0}to{background-position:40px 120px,0 0}}
+.tabs button{background:#e6f7ff;color:#0d2b4d;box-shadow:inset -3px -3px 0 #7fd0f5,inset 3px 3px 0 #fff,0 0 0 2px #0d2b4d}
+.tabs button[aria-selected=true]{background:#2b6fa8;color:#fff;box-shadow:inset -3px -3px 0 #1a4d7a,inset 3px 3px 0 #5fa3d8,0 0 0 4px #e6f7ff}
+.chips button{background:#e6f7ff;color:#0d2b4d;box-shadow:inset -3px -3px 0 #7fd0f5,inset 3px 3px 0 #fff}
+.chips button[aria-pressed=true]{background:#2b6fa8;color:#fff;box-shadow:inset 3px 3px 0 #1a4d7a}
+.scene{box-shadow:0 0 0 4px #e6f7ff,0 0 0 8px #0d2b4d,8px 8px 0 8px rgba(0,0,0,.3)}
+.sceneT{background:rgba(13,43,77,.9);color:#e6f7ff;box-shadow:0 0 0 3px #7fd0f5}
+.frStats{margin:18px 6px 4px;font-size:22px;color:#bfe9ff;display:flex;gap:6px 18px;flex-wrap:wrap}
+.frStats b{color:#fff;font-weight:400}
+.frGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 22px;margin-top:10px}
+@media(min-width:900px){.frGrid{grid-template-columns:minmax(0,360px) minmax(0,1fr);align-items:start}}
+.frCard{position:relative;background:#e6f7ff;color:#0d2b4d;padding:18px 14px 14px;margin:8px 6px 30px;
+ box-shadow:0 -4px 0 0 #0d2b4d,0 4px 0 0 #0d2b4d,-4px 0 0 0 #0d2b4d,4px 0 0 0 #0d2b4d,inset 4px 4px 0 0 #fff,inset -4px -4px 0 0 #bfe9ff,8px 12px 0 0 #00000055}
+.frCard::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;pointer-events:none;image-rendering:pixelated;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='14' shape-rendering='crispEdges'%3E%3Cg fill='%23bfe9ff'%3E%3Crect x='2' y='0' width='8' height='4'/%3E%3Crect x='4' y='4' width='4' height='4'/%3E%3Crect x='4' y='8' width='2' height='4'/%3E%3Crect x='16' y='0' width='10' height='4'/%3E%3Crect x='18' y='4' width='6' height='3'/%3E%3Crect x='20' y='7' width='2' height='3'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Crect x='4' y='0' width='2' height='4'/%3E%3Crect x='18' y='0' width='2' height='4'/%3E%3C/g%3E%3C/svg%3E") repeat-x}
+.frT{display:block;font:11px/1.5 "Press Start 2P",monospace;color:#2b6fa8;margin-bottom:8px}
+.frCard label{display:block;font-size:20px;color:#3f6a8f;margin:10px 0 4px}
+.frCard input{background:#fff;color:#0d2b4d;font:22px VT323,monospace;box-shadow:inset 0 0 0 3px #7fd0f5,inset 3px 3px 0 3px #00000014}
+.frCard input:focus-visible{outline:4px dashed #2b6fa8;outline-offset:2px}
+.fzBtns{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 4px}
+.fzBtn{font:10px/1.4 "Press Start 2P",monospace;padding:12px 12px 10px;color:#fff;background:#2b6fa8;min-height:44px;
+ box-shadow:0 0 0 3px #0d2b4d,inset -3px -3px 0 #1a4d7a,inset 3px 3px 0 #5fa3d8,4px 4px 0 3px #00000040}
+.fzBtn:active:not(:disabled){transform:translate(3px,3px);box-shadow:0 0 0 3px #0d2b4d,inset 3px 3px 0 #1a4d7a,1px 1px 0 3px #00000040}
+.fzBtn.s{background:#bfe9ff;color:#0d2b4d;box-shadow:0 0 0 3px #0d2b4d,inset -3px -3px 0 #7fd0f5,inset 3px 3px 0 #fff,4px 4px 0 3px #00000040}
+.fzBtn.d{background:#ffd9d4;color:#c0392b;box-shadow:0 0 0 3px #c0392b,inset -3px -3px 0 #f2a59c,inset 3px 3px 0 #fff,4px 4px 0 3px #00000040}
+.fzBtn:disabled{opacity:.45;cursor:not-allowed}
+.fzBtn.sm{font-size:8px;padding:9px 8px 7px;min-height:36px}
+.frMu{color:#3f6a8f;font-size:20px}
+.frMsg{min-height:24px;font-size:20px;margin:8px 0 0}
+.frMsg.ok,.frMu.ok{color:#1b7f5a}.frMsg.err,.frMu.err{color:#c0392b}
+.frAlt{margin-top:10px;background:#fff6c7;padding:8px 12px;box-shadow:0 0 0 3px #e8b923;font-size:19px}
+.frAlt p{margin:4px 0}
+.frMove{margin-top:12px;font-size:19px}.frMove summary{cursor:pointer;color:#2b6fa8;min-height:32px}
+.frMove ol{margin:6px 0;padding-left:22px}.frMove a{color:#2b6fa8}
+.frListC #frQ{margin-bottom:6px}
+.frSort{margin:6px 0 10px}
+.frRow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 4px;border-top:3px dashed #bfe9ff}
+.frRow:first-child{border-top:0}
+.frRow svg{width:40px;height:40px;image-rendering:pixelated}
+.frRow b{font-size:25px;font-weight:400;display:block;overflow-wrap:anywhere;line-height:1.05}
+.frRow .frMeta{color:#3f6a8f;font-size:20px}
+.frAge{display:inline-block;font-size:17px;padding:0 6px;margin-top:2px;background:#d8f2ff;color:#2b6fa8}
+.frAge.mid{background:#fff1c2;color:#8a5a00}.frAge.old{background:#ffd9d4;color:#c0392b}
+.frActs{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.frRow.hl{background:#fff6c7;box-shadow:0 0 0 3px #e8b923;animation:frBlink 1s steps(2) 3}
+@keyframes frBlink{50%{background:#ffe680}}
+@media(max-width:560px){.frRow{grid-template-columns:40px minmax(0,1fr)}.frActs{grid-column:1/-1;justify-content:flex-start}}
+@media(max-width:899px){.frCol{display:contents}.frCol>.frCard:nth-child(1){order:1}.frListC{order:2}.frCol>.frCard:nth-child(2){order:3}.frCol>.frCard:nth-child(3){order:4}}
+
 </style>
 </head>
 <body>
-<main>
-<header>
-<svg viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><g fill="#e6f7ff"><rect x="5" y="0" width="1" height="11"/><rect x="0" y="5" width="11" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/></g><g fill="#7fd0f5"><rect x="4" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/></g><rect x="5" y="5" width="1" height="1" fill="#2b6fa8"/></svg>
-<h1>GEFRIERLISTE<small>Was liegt im Eisfach?</small></h1>
-</header>
-
-<div class="card" id="login">
-  <div id="loginInfo" class="mu">Zum Synchronisieren zwischen deinen Geräten bitte anmelden.</div>
-  <button id="signin">Mit Google anmelden</button>
-</div>
-
-<div id="app" class="hide">
-  <div class="card">
-    <label for="n">Gericht</label><input id="n" placeholder="z. B. Chili con Carne">
-    <label for="b">Beschriftung / Notiz</label><input id="b" placeholder="z. B. 2 Portionen, scharf">
-    <label for="d">Eingefroren am</label><input id="d" type="date">
-    <button id="save">Speichern + Tag beschreiben</button>
-    <button id="saveOnly" class="s">Nur in Liste speichern</button>
-    <div id="msg"></div>
+<main class="wrap">
+  <div class="topbar">
+    <a class="back" href="https://claude.ai/artifact/3La6aPx8y6DsouoFU6ZGvU">◀ Unser Grimoire</a>
   </div>
+  <div class="thFrost">
+  <div class="scene"><svg viewBox="0 0 240 64" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="240" height="50" fill="#16345c"/><rect x="0" y="0" width="240" height="1" fill="#0f2646"/><rect x="0" y="0" width="1" height="8" fill="#0f2646"/><rect x="16" y="0" width="1" height="8" fill="#0f2646"/><rect x="32" y="0" width="1" height="8" fill="#0f2646"/><rect x="48" y="0" width="1" height="8" fill="#0f2646"/><rect x="64" y="0" width="1" height="8" fill="#0f2646"/><rect x="80" y="0" width="1" height="8" fill="#0f2646"/><rect x="96" y="0" width="1" height="8" fill="#0f2646"/><rect x="112" y="0" width="1" height="8" fill="#0f2646"/><rect x="128" y="0" width="1" height="8" fill="#0f2646"/><rect x="144" y="0" width="1" height="8" fill="#0f2646"/><rect x="160" y="0" width="1" height="8" fill="#0f2646"/><rect x="176" y="0" width="1" height="8" fill="#0f2646"/><rect x="192" y="0" width="1" height="8" fill="#0f2646"/><rect x="208" y="0" width="1" height="8" fill="#0f2646"/><rect x="224" y="0" width="1" height="8" fill="#0f2646"/><rect x="3" y="2" width="4" height="1" fill="#21497a"/><rect x="35" y="2" width="4" height="1" fill="#21497a"/><rect x="67" y="2" width="4" height="1" fill="#21497a"/><rect x="99" y="2" width="4" height="1" fill="#21497a"/><rect x="131" y="2" width="4" height="1" fill="#21497a"/><rect x="163" y="2" width="4" height="1" fill="#21497a"/><rect x="195" y="2" width="4" height="1" fill="#21497a"/><rect x="227" y="2" width="4" height="1" fill="#21497a"/><rect x="0" y="8" width="240" height="1" fill="#0f2646"/><rect x="8" y="8" width="1" height="8" fill="#0f2646"/><rect x="24" y="8" width="1" height="8" fill="#0f2646"/><rect x="40" y="8" width="1" height="8" fill="#0f2646"/><rect x="56" y="8" width="1" height="8" fill="#0f2646"/><rect x="72" y="8" width="1" height="8" fill="#0f2646"/><rect x="88" y="8" width="1" height="8" fill="#0f2646"/><rect x="104" y="8" width="1" height="8" fill="#0f2646"/><rect x="120" y="8" width="1" height="8" fill="#0f2646"/><rect x="136" y="8" width="1" height="8" fill="#0f2646"/><rect x="152" y="8" width="1" height="8" fill="#0f2646"/><rect x="168" y="8" width="1" height="8" fill="#0f2646"/><rect x="184" y="8" width="1" height="8" fill="#0f2646"/><rect x="200" y="8" width="1" height="8" fill="#0f2646"/><rect x="216" y="8" width="1" height="8" fill="#0f2646"/><rect x="232" y="8" width="1" height="8" fill="#0f2646"/><rect x="11" y="10" width="4" height="1" fill="#21497a"/><rect x="43" y="10" width="4" height="1" fill="#21497a"/><rect x="75" y="10" width="4" height="1" fill="#21497a"/><rect x="107" y="10" width="4" height="1" fill="#21497a"/><rect x="139" y="10" width="4" height="1" fill="#21497a"/><rect x="171" y="10" width="4" height="1" fill="#21497a"/><rect x="203" y="10" width="4" height="1" fill="#21497a"/><rect x="235" y="10" width="4" height="1" fill="#21497a"/><rect x="0" y="16" width="240" height="1" fill="#0f2646"/><rect x="0" y="16" width="1" height="8" fill="#0f2646"/><rect x="16" y="16" width="1" height="8" fill="#0f2646"/><rect x="32" y="16" width="1" height="8" fill="#0f2646"/><rect x="48" y="16" width="1" height="8" fill="#0f2646"/><rect x="64" y="16" width="1" height="8" fill="#0f2646"/><rect x="80" y="16" width="1" height="8" fill="#0f2646"/><rect x="96" y="16" width="1" height="8" fill="#0f2646"/><rect x="112" y="16" width="1" height="8" fill="#0f2646"/><rect x="128" y="16" width="1" height="8" fill="#0f2646"/><rect x="144" y="16" width="1" height="8" fill="#0f2646"/><rect x="160" y="16" width="1" height="8" fill="#0f2646"/><rect x="176" y="16" width="1" height="8" fill="#0f2646"/><rect x="192" y="16" width="1" height="8" fill="#0f2646"/><rect x="208" y="16" width="1" height="8" fill="#0f2646"/><rect x="224" y="16" width="1" height="8" fill="#0f2646"/><rect x="3" y="18" width="4" height="1" fill="#21497a"/><rect x="35" y="18" width="4" height="1" fill="#21497a"/><rect x="67" y="18" width="4" height="1" fill="#21497a"/><rect x="99" y="18" width="4" height="1" fill="#21497a"/><rect x="131" y="18" width="4" height="1" fill="#21497a"/><rect x="163" y="18" width="4" height="1" fill="#21497a"/><rect x="195" y="18" width="4" height="1" fill="#21497a"/><rect x="227" y="18" width="4" height="1" fill="#21497a"/><rect x="0" y="24" width="240" height="1" fill="#0f2646"/><rect x="8" y="24" width="1" height="8" fill="#0f2646"/><rect x="24" y="24" width="1" height="8" fill="#0f2646"/><rect x="40" y="24" width="1" height="8" fill="#0f2646"/><rect x="56" y="24" width="1" height="8" fill="#0f2646"/><rect x="72" y="24" width="1" height="8" fill="#0f2646"/><rect x="88" y="24" width="1" height="8" fill="#0f2646"/><rect x="104" y="24" width="1" height="8" fill="#0f2646"/><rect x="120" y="24" width="1" height="8" fill="#0f2646"/><rect x="136" y="24" width="1" height="8" fill="#0f2646"/><rect x="152" y="24" width="1" height="8" fill="#0f2646"/><rect x="168" y="24" width="1" height="8" fill="#0f2646"/><rect x="184" y="24" width="1" height="8" fill="#0f2646"/><rect x="200" y="24" width="1" height="8" fill="#0f2646"/><rect x="216" y="24" width="1" height="8" fill="#0f2646"/><rect x="232" y="24" width="1" height="8" fill="#0f2646"/><rect x="11" y="26" width="4" height="1" fill="#21497a"/><rect x="43" y="26" width="4" height="1" fill="#21497a"/><rect x="75" y="26" width="4" height="1" fill="#21497a"/><rect x="107" y="26" width="4" height="1" fill="#21497a"/><rect x="139" y="26" width="4" height="1" fill="#21497a"/><rect x="171" y="26" width="4" height="1" fill="#21497a"/><rect x="203" y="26" width="4" height="1" fill="#21497a"/><rect x="235" y="26" width="4" height="1" fill="#21497a"/><rect x="0" y="32" width="240" height="1" fill="#0f2646"/><rect x="0" y="32" width="1" height="8" fill="#0f2646"/><rect x="16" y="32" width="1" height="8" fill="#0f2646"/><rect x="32" y="32" width="1" height="8" fill="#0f2646"/><rect x="48" y="32" width="1" height="8" fill="#0f2646"/><rect x="64" y="32" width="1" height="8" fill="#0f2646"/><rect x="80" y="32" width="1" height="8" fill="#0f2646"/><rect x="96" y="32" width="1" height="8" fill="#0f2646"/><rect x="112" y="32" width="1" height="8" fill="#0f2646"/><rect x="128" y="32" width="1" height="8" fill="#0f2646"/><rect x="144" y="32" width="1" height="8" fill="#0f2646"/><rect x="160" y="32" width="1" height="8" fill="#0f2646"/><rect x="176" y="32" width="1" height="8" fill="#0f2646"/><rect x="192" y="32" width="1" height="8" fill="#0f2646"/><rect x="208" y="32" width="1" height="8" fill="#0f2646"/><rect x="224" y="32" width="1" height="8" fill="#0f2646"/><rect x="3" y="34" width="4" height="1" fill="#21497a"/><rect x="35" y="34" width="4" height="1" fill="#21497a"/><rect x="67" y="34" width="4" height="1" fill="#21497a"/><rect x="99" y="34" width="4" height="1" fill="#21497a"/><rect x="131" y="34" width="4" height="1" fill="#21497a"/><rect x="163" y="34" width="4" height="1" fill="#21497a"/><rect x="195" y="34" width="4" height="1" fill="#21497a"/><rect x="227" y="34" width="4" height="1" fill="#21497a"/><rect x="0" y="40" width="240" height="1" fill="#0f2646"/><rect x="8" y="40" width="1" height="8" fill="#0f2646"/><rect x="24" y="40" width="1" height="8" fill="#0f2646"/><rect x="40" y="40" width="1" height="8" fill="#0f2646"/><rect x="56" y="40" width="1" height="8" fill="#0f2646"/><rect x="72" y="40" width="1" height="8" fill="#0f2646"/><rect x="88" y="40" width="1" height="8" fill="#0f2646"/><rect x="104" y="40" width="1" height="8" fill="#0f2646"/><rect x="120" y="40" width="1" height="8" fill="#0f2646"/><rect x="136" y="40" width="1" height="8" fill="#0f2646"/><rect x="152" y="40" width="1" height="8" fill="#0f2646"/><rect x="168" y="40" width="1" height="8" fill="#0f2646"/><rect x="184" y="40" width="1" height="8" fill="#0f2646"/><rect x="200" y="40" width="1" height="8" fill="#0f2646"/><rect x="216" y="40" width="1" height="8" fill="#0f2646"/><rect x="232" y="40" width="1" height="8" fill="#0f2646"/><rect x="11" y="42" width="4" height="1" fill="#21497a"/><rect x="43" y="42" width="4" height="1" fill="#21497a"/><rect x="75" y="42" width="4" height="1" fill="#21497a"/><rect x="107" y="42" width="4" height="1" fill="#21497a"/><rect x="139" y="42" width="4" height="1" fill="#21497a"/><rect x="171" y="42" width="4" height="1" fill="#21497a"/><rect x="203" y="42" width="4" height="1" fill="#21497a"/><rect x="235" y="42" width="4" height="1" fill="#21497a"/><rect x="0" y="48" width="240" height="1" fill="#0f2646"/><rect x="0" y="48" width="1" height="8" fill="#0f2646"/><rect x="16" y="48" width="1" height="8" fill="#0f2646"/><rect x="32" y="48" width="1" height="8" fill="#0f2646"/><rect x="48" y="48" width="1" height="8" fill="#0f2646"/><rect x="64" y="48" width="1" height="8" fill="#0f2646"/><rect x="80" y="48" width="1" height="8" fill="#0f2646"/><rect x="96" y="48" width="1" height="8" fill="#0f2646"/><rect x="112" y="48" width="1" height="8" fill="#0f2646"/><rect x="128" y="48" width="1" height="8" fill="#0f2646"/><rect x="144" y="48" width="1" height="8" fill="#0f2646"/><rect x="160" y="48" width="1" height="8" fill="#0f2646"/><rect x="176" y="48" width="1" height="8" fill="#0f2646"/><rect x="192" y="48" width="1" height="8" fill="#0f2646"/><rect x="208" y="48" width="1" height="8" fill="#0f2646"/><rect x="224" y="48" width="1" height="8" fill="#0f2646"/><rect x="3" y="50" width="4" height="1" fill="#21497a"/><rect x="35" y="50" width="4" height="1" fill="#21497a"/><rect x="67" y="50" width="4" height="1" fill="#21497a"/><rect x="99" y="50" width="4" height="1" fill="#21497a"/><rect x="131" y="50" width="4" height="1" fill="#21497a"/><rect x="163" y="50" width="4" height="1" fill="#21497a"/><rect x="195" y="50" width="4" height="1" fill="#21497a"/><rect x="227" y="50" width="4" height="1" fill="#21497a"/><rect x="0" y="0" width="240" height="3" fill="#bfe9ff"/><rect x="0" y="3" width="240" height="1" fill="#7fd0f5"/><rect x="2" y="4" width="3" height="1" fill="#ffffff"/><rect x="2" y="5" width="3" height="1" fill="#e6f7ff"/><rect x="2" y="6" width="3" height="1" fill="#e6f7ff"/><rect x="2" y="7" width="2" height="1" fill="#ffffff"/><rect x="2" y="8" width="2" height="1" fill="#e6f7ff"/><rect x="3" y="9" width="1" height="1" fill="#e6f7ff"/><rect x="11" y="4" width="3" height="1" fill="#ffffff"/><rect x="11" y="5" width="3" height="1" fill="#e6f7ff"/><rect x="11" y="6" width="2" height="1" fill="#e6f7ff"/><rect x="12" y="7" width="1" height="1" fill="#ffffff"/><rect x="20" y="4" width="3" height="1" fill="#ffffff"/><rect x="20" y="5" width="3" height="1" fill="#e6f7ff"/><rect x="20" y="6" width="3" height="1" fill="#e6f7ff"/><rect x="20" y="7" width="3" height="1" fill="#ffffff"/><rect x="20" y="8" width="2" height="1" fill="#e6f7ff"/><rect x="20" y="9" width="2" height="1" fill="#e6f7ff"/><rect x="20" y="10" width="2" height="1" fill="#ffffff"/><rect x="21" y="11" width="1" height="1" fill="#e6f7ff"/><rect x="29" y="4" width="3" height="1" fill="#ffffff"/><rect x="29" y="5" width="2" height="1" fill="#e6f7ff"/><rect x="30" y="6" width="1" height="1" fill="#e6f7ff"/><rect x="38" y="4" width="3" height="1" fill="#ffffff"/><rect x="38" y="5" width="2" height="1" fill="#e6f7ff"/><rect x="39" y="6" width="1" height="1" fill="#e6f7ff"/><rect x="47" y="4" width="3" height="1" fill="#ffffff"/><rect x="47" y="5" width="3" height="1" fill="#e6f7ff"/><rect x="47" y="6" width="2" height="1" fill="#e6f7ff"/><rect x="47" y="7" width="2" height="1" fill="#ffffff"/><rect x="48" y="8" width="1" height="1" fill="#e6f7ff"/><rect x="56" y="4" width="3" height="1" fill="#ffffff"/><rect x="56" y="5" width="2" height="1" fill="#e6f7ff"/><rect x="57" y="6" width="1" height="1" fill="#e6f7ff"/><rect x="65" y="4" width="3" height="1" fill="#ffffff"/><rect x="65" y="5" width="3" height="1" fill="#e6f7ff"/><rect x="65" y="6" width="3" height="1" fill="#e6f7ff"/><rect x="65" y="7" width="2" height="1" fill="#ffffff"/><rect x="65" y="8" width="2" height="1" fill="#e6f7ff"/><rect x="66" y="9" width="1" height="1" fill="#e6f7ff"/><rect x="74" y="4" width="3" height="1" fill="#ffffff"/><rect x="74" y="5" width="3" height="1" fill="#e6f7ff"/><rect x="74" y="6" width="2" height="1" fill="#e6f7ff"/><rect x="74" y="7" width="2" height="1" fill="#ffffff"/><rect x="75" y="8" width="1" height="1" fill="#e6f7ff"/><rect x="83" y="4" width="3" height="1" fill="#ffffff"/><rect x="83" y="5" width="2" height="1" fill="#e6f7ff"/><rect x="84" y="6" width="1" height="1" fill="#e6f7ff"/><rect x="92" y="4" width="3" height="1" fill="#ffffff"/><rect x="92" y="5" width="3" height="1" fill="#e6f7ff"/><rect x="92" y="6" width="2" height="1" fill="#e6f7ff"/><rect x="92" y="7" width="2" height="1" fill="#ffffff"/><rect x="93" y="8" width="1" height="1" fill="#e6f7ff"/><rect x="101" y="4" width="3" height="1" fill="#ffffff"/><rect x="101" y="5" width="3" height="1" fill="#e6f7ff"/><rect x="101" y="6" width="2" height="1" fill="#e6f7ff"/><rect x="102" y="7" width="1" height="1" fill="#ffffff"/><rect x="110" y="4" width="3" height="1" fill="#ffffff"/><rect x="110" y="5" width="2" height="1" fill="#e6f7ff"/><rect x="111" y="6" width="1" height="1" fill="#e6f7ff"/><rect x="119" y="4" width="3" height="1" fill="#ffffff"/><rect x="119" y="5" width="2" height="1" fill="#e6f7ff"/><rect x="120" y="6" width="1" height="1" fill="#e6f7ff"/><rect x="128" y="4" width="3" height="1" fill="#ffffff"/><rect x="128" y="5" width="3" height="1" fill="#e6f7ff"/><rect x="128" y="6" width="3" height="1" fill="#e6f7ff"/><rect x="128" y="7" width="3" height="1" fill="#ffffff"/><rect x="128" y="8" width="2" height="1" fill="#e6f7ff"/><rect x="128" y="9" width="2" height="1" fill="#e6f7ff"/><rect x="128" y="10" width="2" height="1" fill="#ffffff"/><rect x="129" y="11" width="1" height="1" fill="#e6f7ff"/><rect x="137" y="4" width="3" height="1" fill="#ffffff"/><rect x="137" y="5" width="3" height="1" fill="#e6f7ff"/><rect x="137" y="6" width="3" height="1" fill="#e6f7ff"/><rect x="137" y="7" width="3" height="1" fill="#ffffff"/><rect x="137" y="8" width="2" height="1" fill="#e6f7ff"/><rect x="137" y="9" width="2" height="1" fill="#e6f7ff"/><rect x="137" y="10" width="2" height="1" fill="#ffffff"/><rect x="138" y="11" width="1" height="1" fill="#e6f7ff"/><rect x="146" y="4" width="3" height="1" fill="#ffffff"/><rect x="146" y="5" width="2" height="1" fill="#e6f7ff"/><rect x="147" y="6" width="1" height="1" fill="#e6f7ff"/><rect x="155" y="4" width="3" height="1" fill="#ffffff"/><rect x="155" y="5" width="3" height="1" fill="#e6f7ff"/><rect x="155" y="6" width="2" height="1" fill="#e6f7ff"/><rect x="156" y="7" width="1" height="1" fill="#ffffff"/><rect x="164" y="4" width="3" height="1" fill="#ffffff"/><rect x="164" y="5" width="2" height="1" fill="#e6f7ff"/><rect x="165" y="6" width="1" height="1" fill="#e6f7ff"/><rect x="173" y="4" width="3" height="1" fill="#ffffff"/><rect x="173" y="5" width="3" height="1" fill="#e6f7ff"/><rect x="173" y="6" width="2" height="1" fill="#e6f7ff"/><rect x="173" y="7" width="2" height="1" fill="#ffffff"/><rect x="174" y="8" width="1" height="1" fill="#e6f7ff"/><rect x="182" y="4" width="3" height="1" fill="#ffffff"/><rect x="182" y="5" width="3" height="1" fill="#e6f7ff"/><rect x="182" y="6" width="3" height="1" fill="#e6f7ff"/><rect x="182" y="7" width="3" height="1" fill="#ffffff"/><rect x="182" y="8" width="2" height="1" fill="#e6f7ff"/><rect x="182" y="9" width="2" height="1" fill="#e6f7ff"/><rect x="182" y="10" width="2" height="1" fill="#ffffff"/><rect x="183" y="11" width="1" height="1" fill="#e6f7ff"/><rect x="191" y="4" width="3" height="1" fill="#ffffff"/><rect x="191" y="5" width="2" height="1" fill="#e6f7ff"/><rect x="192" y="6" width="1" height="1" fill="#e6f7ff"/><rect x="200" y="4" width="3" height="1" fill="#ffffff"/><rect x="200" y="5" width="3" height="1" fill="#e6f7ff"/><rect x="200" y="6" width="2" height="1" fill="#e6f7ff"/><rect x="200" y="7" width="2" height="1" fill="#ffffff"/><rect x="201" y="8" width="1" height="1" fill="#e6f7ff"/><rect x="209" y="4" width="3" height="1" fill="#ffffff"/><rect x="209" y="5" width="2" height="1" fill="#e6f7ff"/><rect x="210" y="6" width="1" height="1" fill="#e6f7ff"/><rect x="218" y="4" width="3" height="1" fill="#ffffff"/><rect x="218" y="5" width="3" height="1" fill="#e6f7ff"/><rect x="218" y="6" width="2" height="1" fill="#e6f7ff"/><rect x="219" y="7" width="1" height="1" fill="#ffffff"/><rect x="227" y="4" width="3" height="1" fill="#ffffff"/><rect x="227" y="5" width="3" height="1" fill="#e6f7ff"/><rect x="227" y="6" width="2" height="1" fill="#e6f7ff"/><rect x="227" y="7" width="2" height="1" fill="#ffffff"/><rect x="228" y="8" width="1" height="1" fill="#e6f7ff"/><rect x="236" y="4" width="3" height="1" fill="#ffffff"/><rect x="236" y="5" width="2" height="1" fill="#e6f7ff"/><rect x="237" y="6" width="1" height="1" fill="#e6f7ff"/><rect x="0" y="50" width="240" height="14" fill="#9fd8f5"/><rect x="0" y="50" width="240" height="1" fill="#e6f7ff"/><rect x="0" y="55" width="240" height="1" fill="#7fc4e8"/><rect x="0" y="60" width="240" height="1" fill="#7fc4e8"/><rect x="0" y="51" width="1" height="4" fill="#7fc4e8"/><rect x="5" y="56" width="1" height="4" fill="#7fc4e8"/><rect x="30" y="51" width="1" height="4" fill="#7fc4e8"/><rect x="25" y="56" width="1" height="4" fill="#7fc4e8"/><rect x="40" y="51" width="1" height="4" fill="#7fc4e8"/><rect x="45" y="56" width="1" height="4" fill="#7fc4e8"/><rect x="70" y="51" width="1" height="4" fill="#7fc4e8"/><rect x="65" y="56" width="1" height="4" fill="#7fc4e8"/><rect x="80" y="51" width="1" height="4" fill="#7fc4e8"/><rect x="85" y="56" width="1" height="4" fill="#7fc4e8"/><rect x="110" y="51" width="1" height="4" fill="#7fc4e8"/><rect x="105" y="56" width="1" height="4" fill="#7fc4e8"/><rect x="120" y="51" width="1" height="4" fill="#7fc4e8"/><rect x="125" y="56" width="1" height="4" fill="#7fc4e8"/><rect x="150" y="51" width="1" height="4" fill="#7fc4e8"/><rect x="145" y="56" width="1" height="4" fill="#7fc4e8"/><rect x="160" y="51" width="1" height="4" fill="#7fc4e8"/><rect x="165" y="56" width="1" height="4" fill="#7fc4e8"/><rect x="190" y="51" width="1" height="4" fill="#7fc4e8"/><rect x="185" y="56" width="1" height="4" fill="#7fc4e8"/><rect x="200" y="51" width="1" height="4" fill="#7fc4e8"/><rect x="205" y="56" width="1" height="4" fill="#7fc4e8"/><rect x="230" y="51" width="1" height="4" fill="#7fc4e8"/><rect x="225" y="56" width="1" height="4" fill="#7fc4e8"/><rect x="6" y="52" width="3" height="1" fill="#ffffff"/><rect x="29" y="52" width="3" height="1" fill="#ffffff"/><rect x="52" y="52" width="3" height="1" fill="#ffffff"/><rect x="75" y="52" width="3" height="1" fill="#ffffff"/><rect x="98" y="52" width="3" height="1" fill="#ffffff"/><rect x="121" y="52" width="3" height="1" fill="#ffffff"/><rect x="144" y="52" width="3" height="1" fill="#ffffff"/><rect x="167" y="52" width="3" height="1" fill="#ffffff"/><rect x="190" y="52" width="3" height="1" fill="#ffffff"/><rect x="213" y="52" width="3" height="1" fill="#ffffff"/><rect x="236" y="52" width="3" height="1" fill="#ffffff"/><rect x="84" y="6" width="22" height="16" fill="#e6f7ff"/><rect x="86" y="8" width="18" height="12" fill="#0b1e3a"/><rect x="95" y="8" width="1" height="12" fill="#e6f7ff"/><rect x="86" y="14" width="18" height="1" fill="#e6f7ff"/><rect x="98" y="9" width="4" height="4" fill="#fff3c4"/><rect x="99" y="9" width="3" height="3" fill="#0b1e3a"/><rect x="88" y="10" width="1" height="1" fill="#ffffff"/><rect x="91" y="17" width="1" height="1" fill="#ffffff"/><rect x="101" y="17" width="1" height="1" fill="#ffffff"/><rect x="84" y="21" width="22" height="2" fill="#bfe9ff"/><rect x="54" y="30" width="58" height="2" fill="#5a7fb0"/><rect x="54" y="32" width="58" height="1" fill="#2b4f80"/><rect x="56" y="24" width="7" height="6" fill="#e6f7ff"/><rect x="57" y="26" width="5" height="3" fill="#c8382a"/><rect x="56" y="24" width="7" height="1" fill="#ffffff"/><rect x="57" y="25" width="5" height="1" fill="#fff6c7"/><rect x="65" y="21" width="7" height="9" fill="#e6f7ff"/><rect x="66" y="23" width="5" height="6" fill="#3fa86a"/><rect x="65" y="21" width="7" height="1" fill="#ffffff"/><rect x="66" y="22" width="5" height="1" fill="#fff6c7"/><rect x="74" y="22" width="7" height="8" fill="#e6f7ff"/><rect x="75" y="24" width="5" height="5" fill="#ffb020"/><rect x="74" y="22" width="7" height="1" fill="#ffffff"/><rect x="75" y="23" width="5" height="1" fill="#fff6c7"/><rect x="83" y="23" width="7" height="7" fill="#e6f7ff"/><rect x="84" y="25" width="5" height="4" fill="#8c66c9"/><rect x="83" y="23" width="7" height="1" fill="#ffffff"/><rect x="84" y="24" width="5" height="1" fill="#fff6c7"/><rect x="92" y="24" width="7" height="6" fill="#e6f7ff"/><rect x="93" y="26" width="5" height="3" fill="#e07030"/><rect x="92" y="24" width="7" height="1" fill="#ffffff"/><rect x="93" y="25" width="5" height="1" fill="#fff6c7"/><rect x="101" y="21" width="7" height="9" fill="#e6f7ff"/><rect x="102" y="23" width="5" height="6" fill="#5a9af0"/><rect x="101" y="21" width="7" height="1" fill="#ffffff"/><rect x="102" y="22" width="5" height="1" fill="#fff6c7"/><rect x="10" y="14" width="32" height="38" fill="#0d2b4d"/><rect x="11" y="15" width="30" height="36" fill="#e6f7ff"/><rect x="11" y="15" width="30" height="2" fill="#ffffff"/><rect x="39" y="15" width="2" height="36" fill="#bfe9ff"/><rect x="11" y="30" width="30" height="1" fill="#7fd0f5"/><rect x="36" y="20" width="2" height="7" fill="#2b6fa8"/><rect x="36" y="34" width="2" height="10" fill="#2b6fa8"/><rect x="21" y="33" width="1" height="11" fill="#7fd0f5" class="blink"/><rect x="16" y="38" width="11" height="1" fill="#7fd0f5" class="blink"/><rect x="17" y="34" width="1" height="1" fill="#7fd0f5"/><rect x="18" y="35" width="1" height="1" fill="#7fd0f5"/><rect x="19" y="36" width="1" height="1" fill="#7fd0f5"/><rect x="25" y="34" width="1" height="1" fill="#7fd0f5"/><rect x="24" y="35" width="1" height="1" fill="#7fd0f5"/><rect x="23" y="36" width="1" height="1" fill="#7fd0f5"/><rect x="17" y="42" width="1" height="1" fill="#7fd0f5"/><rect x="18" y="41" width="1" height="1" fill="#7fd0f5"/><rect x="19" y="40" width="1" height="1" fill="#7fd0f5"/><rect x="25" y="42" width="1" height="1" fill="#7fd0f5"/><rect x="24" y="41" width="1" height="1" fill="#7fd0f5"/><rect x="23" y="40" width="1" height="1" fill="#7fd0f5"/><rect x="13" y="47" width="4" height="4" fill="#bfe9ff"/><rect x="35" y="47" width="4" height="4" fill="#bfe9ff"/><rect x="9" y="13" width="34" height="2" fill="#ffffff"/><rect x="44" y="40" width="3" height="2" fill="#bfe9ff" class="blink"/><rect x="46" y="36" width="3" height="2" fill="#bfe9ff" class="blink"/><rect x="43" y="33" width="3" height="2" fill="#bfe9ff" class="blink"/><rect x="120" y="0" width="1" height="8" fill="#7fd0f5"/><rect x="120" y="8" width="1" height="11" fill="#ffffff"/><rect x="115" y="13" width="11" height="1" fill="#ffffff"/><rect x="116" y="9" width="1" height="1" fill="#ffffff"/><rect x="117" y="10" width="1" height="1" fill="#ffffff"/><rect x="118" y="11" width="1" height="1" fill="#ffffff"/><rect x="124" y="9" width="1" height="1" fill="#ffffff"/><rect x="123" y="10" width="1" height="1" fill="#ffffff"/><rect x="122" y="11" width="1" height="1" fill="#ffffff"/><rect x="116" y="17" width="1" height="1" fill="#ffffff"/><rect x="117" y="16" width="1" height="1" fill="#ffffff"/><rect x="118" y="15" width="1" height="1" fill="#ffffff"/><rect x="124" y="17" width="1" height="1" fill="#ffffff"/><rect x="123" y="16" width="1" height="1" fill="#ffffff"/><rect x="122" y="15" width="1" height="1" fill="#ffffff"/><rect x="120" y="13" width="1" height="1" fill="#2b6fa8"/><rect x="112" y="9" width="1" height="1" fill="#bfe9ff" class="blink"/><rect x="128" y="15" width="1" height="1" fill="#bfe9ff" class="blink"/><rect x="118" y="22" width="1" height="1" fill="#bfe9ff" class="blink"/><rect x="142" y="36" width="54" height="16" fill="#0d2b4d"/><rect x="143" y="37" width="52" height="14" fill="#e6f7ff"/><rect x="143" y="37" width="52" height="1" fill="#ffffff"/><rect x="143" y="49" width="52" height="2" fill="#bfe9ff"/><rect x="147" y="41" width="10" height="2" fill="#7fd0f5"/><rect x="183" y="41" width="8" height="3" fill="#1b7f5a"/><rect x="184" y="42" width="2" height="1" fill="#7cff7c" class="blink"/><rect x="142" y="24" width="54" height="3" fill="#0d2b4d"/><rect x="143" y="25" width="52" height="1" fill="#ffffff"/><rect x="143" y="26" width="52" height="1" fill="#bfe9ff"/><rect x="143" y="27" width="2" height="9" fill="#0d2b4d"/><rect x="193" y="27" width="2" height="9" fill="#0d2b4d"/><rect x="147" y="31" width="8" height="6" fill="#ffffff"/><rect x="148" y="32" width="6" height="4" fill="#c8382a"/><rect x="148" y="33" width="6" height="1" fill="#fff6c7"/><rect x="156" y="32" width="8" height="6" fill="#ffffff"/><rect x="157" y="33" width="6" height="4" fill="#3fa86a"/><rect x="157" y="34" width="6" height="1" fill="#fff6c7"/><rect x="165" y="30" width="8" height="6" fill="#ffffff"/><rect x="166" y="31" width="6" height="4" fill="#8c66c9"/><rect x="166" y="32" width="6" height="1" fill="#fff6c7"/><rect x="176" y="32" width="8" height="6" fill="#ffffff"/><rect x="177" y="33" width="6" height="4" fill="#ffb020"/><rect x="177" y="34" width="6" height="1" fill="#fff6c7"/><rect x="185" y="31" width="8" height="6" fill="#ffffff"/><rect x="186" y="32" width="6" height="4" fill="#5a9af0"/><rect x="186" y="33" width="6" height="1" fill="#fff6c7"/><rect x="150" y="28" width="4" height="2" fill="#e6f7ff" class="blink"/><rect x="151" y="27" width="2" height="1" fill="#e6f7ff"/><rect x="160" y="25" width="4" height="2" fill="#e6f7ff" class="blink"/><rect x="161" y="24" width="2" height="1" fill="#e6f7ff"/><rect x="172" y="27" width="4" height="2" fill="#e6f7ff" class="blink"/><rect x="173" y="26" width="2" height="1" fill="#e6f7ff"/><rect x="183" y="24" width="4" height="2" fill="#e6f7ff" class="blink"/><rect x="184" y="23" width="2" height="1" fill="#e6f7ff"/><rect x="190" y="28" width="4" height="2" fill="#e6f7ff" class="blink"/><rect x="191" y="27" width="2" height="1" fill="#e6f7ff"/><rect x="18" y="7" width="8" height="6" fill="#1d1a22"/><rect x="24" y="4" width="5" height="5" fill="#1d1a22"/><rect x="24" y="3" width="1" height="1" fill="#1d1a22"/><rect x="28" y="3" width="1" height="1" fill="#1d1a22"/><rect x="25" y="6" width="1" height="1" fill="#7cff7c"/><rect x="27" y="6" width="1" height="1" fill="#7cff7c"/><rect x="24" y="9" width="6" height="2" fill="#c8382a"/><rect x="29" y="10" width="1" height="3" fill="#c8382a"/><rect x="16" y="9" width="2" height="1" fill="#1d1a22"/><rect x="15" y="7" width="1" height="2" fill="#1d1a22"/><rect x="70" y="40" width="1" height="1" fill="#ffffff" class="blink"/><rect x="130" y="30" width="1" height="1" fill="#ffffff" class="blink"/><rect x="210" y="12" width="1" height="1" fill="#ffffff" class="blink"/><rect x="226" y="30" width="1" height="1" fill="#ffffff" class="blink"/><rect x="60" y="10" width="1" height="1" fill="#ffffff" class="blink"/><rect x="140" y="6" width="1" height="1" fill="#ffffff" class="blink"/><rect x="232" y="44" width="1" height="1" fill="#ffffff" class="blink"/><rect x="4" y="44" width="1" height="1" fill="#ffffff" class="blink"/><g transform="translate(60 0)"><g class="ppl"><rect x="64" y="28" width="8" height="3" fill="#6b4220"/><rect x="65" y="27" width="6" height="1" fill="#6b4220"/><rect x="68" y="27" width="3" height="1" fill="#9a6234"/><rect x="65" y="30" width="6" height="7" fill="#f2c8a8"/><rect x="63" y="30" width="2" height="13" fill="#6b4220"/><rect x="71" y="30" width="2" height="13" fill="#6b4220"/><rect x="65" y="30" width="5" height="2" fill="#6b4220"/><rect x="64" y="31" width="1" height="11" fill="#9a6234"/><rect x="66" y="33" width="1" height="1" fill="#2a1a14"/><rect x="69" y="33" width="1" height="1" fill="#2a1a14"/><rect x="66" y="35" width="4" height="1" fill="#8a6038"/><rect x="67" y="35" width="2" height="1" fill="#fff"/><rect x="65" y="36" width="6" height="1" fill="#8a6038"/><rect x="66" y="37" width="4" height="1" fill="#8a6038"/><rect x="64" y="38" width="8" height="10" fill="#2b6fa8"/><rect x="64" y="38" width="8" height="1" fill="#5fa3d8"/><rect x="64" y="39" width="2" height="9" fill="#7fd0f5"/><rect x="70" y="39" width="2" height="9" fill="#7fd0f5"/><rect x="64" y="44" width="8" height="1" fill="#e8e8e8"/><rect x="62" y="39" width="2" height="4" fill="#2b6fa8"/><rect x="72" y="39" width="2" height="4" fill="#2b6fa8"/><rect x="63" y="43" width="2" height="2" fill="#f2c8a8"/><rect x="71" y="43" width="2" height="2" fill="#f2c8a8"/><rect x="65" y="48" width="6" height="8" fill="#2a3a5a"/><rect x="67" y="51" width="1" height="5" fill="#00000033"/><rect x="64" y="56" width="3" height="2" fill="#3a3a44"/><rect x="69" y="56" width="3" height="2" fill="#3a3a44"/><rect x="61" y="38" width="14" height="8" fill="#e6f7ff"/><rect x="61" y="38" width="14" height="1" fill="#ffffff"/><rect x="67" y="38" width="2" height="8" fill="#7fd0f5"/><rect x="150" y="28" width="10" height="3" fill="#3f9a5a"/><rect x="151" y="27" width="8" height="1" fill="#7cd08a"/><rect x="153" y="26" width="4" height="1" fill="#3f9a5a"/><rect x="152" y="28" width="1" height="2" fill="#7cd08a"/><rect x="156" y="28" width="1" height="2" fill="#7cd08a"/><rect x="150" y="24" width="10" height="4" fill="#8c66c9"/><rect x="150" y="27" width="10" height="1" fill="#ffffff"/><rect x="154" y="22" width="2" height="2" fill="#ffffff"/><rect x="151" y="31" width="8" height="6" fill="#f6d2c0"/><rect x="149" y="30" width="2" height="4" fill="#3f9a5a"/><rect x="159" y="30" width="2" height="4" fill="#3f9a5a"/><rect x="149" y="34" width="2" height="8" fill="#ff4dc4"/><rect x="159" y="34" width="2" height="8" fill="#ff4dc4"/><rect x="149" y="41" width="1" height="2" fill="#c8389a"/><rect x="160" y="40" width="1" height="3" fill="#c8389a"/><rect x="151" y="31" width="8" height="1" fill="#3f9a5a"/><rect x="150" y="35" width="1" height="1" fill="#ffd34d"/><rect x="159" y="35" width="1" height="1" fill="#ffd34d"/><rect x="153" y="33" width="1" height="1" fill="#2a1a14"/><rect x="156" y="33" width="1" height="1" fill="#2a1a14"/><rect x="152" y="35" width="1" height="1" fill="#ff9ab0"/><rect x="157" y="35" width="1" height="1" fill="#ff9ab0"/><rect x="154" y="36" width="2" height="1" fill="#8a2a3a"/><rect x="154" y="37" width="2" height="1" fill="#f6d2c0"/><rect x="151" y="38" width="8" height="8" fill="#c8382a"/><rect x="151" y="38" width="8" height="1" fill="#e0504a"/><rect x="151" y="39" width="2" height="7" fill="#7fd0f5"/><rect x="157" y="39" width="2" height="7" fill="#7fd0f5"/><rect x="151" y="43" width="8" height="1" fill="#e8e8e8"/><rect x="149" y="39" width="2" height="7" fill="#c8382a"/><rect x="149" y="46" width="2" height="2" fill="#f6d2c0"/><rect x="159" y="39" width="3" height="2" fill="#c8382a"/><rect x="162" y="39" width="2" height="2" fill="#f6d2c0"/><rect x="152" y="46" width="6" height="10" fill="#2a3a5a"/><rect x="154" y="49" width="1" height="7" fill="#00000033"/><rect x="151" y="56" width="3" height="2" fill="#3a3a44"/><rect x="156" y="56" width="3" height="2" fill="#3a3a44"/><rect x="161" y="36" width="5" height="7" fill="#7fd0f5"/><rect x="162" y="37" width="3" height="5" fill="#ffffff"/><rect x="162" y="38" width="3" height="1" fill="#999"/><rect x="162" y="40" width="3" height="1" fill="#999"/></g><rect x="64" y="24" width="8" height="4" fill="#c8382a"/><rect x="64" y="27" width="8" height="1" fill="#ffffff"/><rect x="67" y="22" width="2" height="2" fill="#ffffff"/></g></svg><h1 class="sceneT">Unser Eiskeller</h1></div>
 
-  <div class="card">
-    <button id="scan" class="s">Tag scannen</button>
-    <button id="wipe" class="d">Tag leeren</button>
-    <div class="mu" id="nfcState"></div>
-  </div>
+  <section class="frCard" id="login" style="max-width:520px;margin-top:22px">
+    <strong class="frT">❄ Anmelden</strong>
+    <div class="frMu" id="loginInfo">Zum Synchronisieren zwischen euren Geräten bitte mit Google anmelden.</div>
+    <div class="fzBtns"><button class="fzBtn" id="signin" type="button">Mit Google anmelden</button></div>
+  </section>
 
-  <div class="card">
-    <input id="q" placeholder="Suchen …">
-    <div id="list"></div>
-    <div class="mu" style="margin-top:10px"><span id="who"></span> <button id="signout" class="s" style="padding:4px 8px;font-size:13px">Abmelden</button></div>
+  <div id="app" hidden>
+    <div class="frStats" id="frStats" aria-live="polite"></div>
+    <div class="frGrid">
+      <div class="frCol">
+        <section class="frCard" aria-labelledby="frAddH">
+          <strong class="frT" id="frAddH">❄ Neu einfrieren</strong>
+          <form id="frForm" class="frForm">
+            <label for="frN">Gericht</label><input id="frN" placeholder="z. B. Chili con Carne" maxlength="80" autocomplete="off" required>
+            <label for="frB">Beschriftung / Notiz</label><input id="frB" placeholder="z. B. 2 Portionen, scharf" maxlength="120" autocomplete="off">
+            <label for="frD">Eingefroren am</label><input id="frD" type="date">
+            <div class="fzBtns"><button class="fzBtn" id="frSaveTag" type="button">Speichern + Tag beschreiben</button><button class="fzBtn s" id="frSaveOnly" type="submit">Nur in Liste speichern</button></div>
+          </form>
+          <div class="frMsg" id="frMsg" role="status"></div>
+        </section>
+        <section class="frCard" aria-labelledby="frNfcH">
+          <strong class="frT" id="frNfcH">❄ NFC-Tags</strong>
+          <div class="fzBtns"><button class="fzBtn s" id="frScan" type="button">Tag scannen</button><button class="fzBtn d" id="frWipe" type="button">Tag leeren</button></div>
+          <div class="frMu" id="frNfcState"></div>
+          <div class="frAlt" id="frAlt" hidden><p><b>NFC ist hier gesperrt.</b> Öffne die Gefrierliste direkt in Chrome auf dem Android-Gerät (nicht eingebettet in einer anderen Seite).</p></div>
+        </section>
+        <section class="frCard" aria-labelledby="frBkH">
+          <strong class="frT" id="frBkH">❄ Notfall-Backup</strong>
+          <div class="frMu">Speichert die komplette Liste als Datei auf dem Gerät. Im Notfall wieder einspielen – bestehende Einträge werden nicht doppelt angelegt.</div>
+          <div class="fzBtns"><button class="fzBtn s" id="frExp" type="button">Backup herunterladen</button><button class="fzBtn s" id="frImp" type="button">Backup einspielen</button></div>
+          <input id="frImpFile" type="file" accept=".json,application/json" hidden>
+          <div class="frMu" id="frBmsg" role="status"></div>
+        </section>
+      </div>
+      <section class="frCard frListC" aria-labelledby="frListH">
+        <strong class="frT" id="frListH">❄ Was liegt im Eisfach?</strong>
+        <input id="frQ" placeholder="Suchen …" autocomplete="off" aria-label="Gefrierliste durchsuchen">
+        <div class="chips frSort" id="frSort" aria-label="Sortierung"></div>
+        <div id="frList"><div class="frMu">Lade Gefrierliste …</div></div>
+        <div class="who frMu"><span id="who"></span><button class="fzBtn s sm" id="signout" type="button">Abmelden</button></div>
+      </section>
+    </div>
   </div>
-
-  <div class="card">
-    <strong class="t">❄ Notfall-Backup</strong>
-    <div class="mu">Speichert die komplette Liste als Datei auf dem Gerät. Im Notfall wieder einspielen – bestehende Einträge werden nicht doppelt angelegt.</div>
-    <button id="exp" class="s">Backup herunterladen</button>
-    <button id="imp" class="s">Backup einspielen</button>
-    <input id="impFile" type="file" accept=".json,application/json" class="hide">
-    <div id="bmsg" class="mu"></div>
   </div>
-</div>
 </main>
 
 <script type="module">
@@ -121,169 +147,160 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,collection,doc,setDoc,deleteDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-/* ===== HIER DEINE FIREBASE-WERTE EINTRAGEN (siehe Anleitung) ===== */
 const firebaseConfig={
   apiKey:"AIzaSyBNpuYDs8Zhum1mTBoCaH1Ei0Lad2BiB6g",
   authDomain:"gefrierschrank-4e625.firebaseapp.com",
   projectId:"gefrierschrank-4e625",
   appId:"1:479020819437:web:d296cb876d41ecc59f3de4"
 };
-/* ================================================================= */
+const $=i=>document.getElementById(i);
+const pad=n=>String(n).padStart(2,'0');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const $=function(i){return document.getElementById(i)};
-let items=[],hl=null,uid=null,unsub=null,db=null,auth=null;
-const hasNfc=("NDEFReader" in window);
-$("d").value=new Date().toISOString().slice(0,10);
+  let items=[],hl=null,sortBy=(()=>{try{return localStorage.getItem('planer_frSort')||'old'}catch(_){return 'old'}})();
+  const ID=/^[\w.-]{1,120}$/;
+  const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+  $('frD').value=today();
+  const msg=(t,c)=>{const m=$('frMsg');m.textContent=t;m.className='frMsg'+(c?' '+c:'')};
+  const bmsg=(t,c)=>{const m=$('frBmsg');m.textContent=t;m.className='frMu'+(c?' '+c:'')};
+  const fmt=d=>{if(!d)return '';const p=d.split('-');return p.length===3?p[2]+'.'+p[1]+'.'+p[0]:d};
+  const newId=()=>'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const errt=e=>e&&e.message?e.message:String(e);
+  const days=d=>{if(!d)return null;const t=new Date(d+'T00:00:00');if(isNaN(t))return null;return Math.max(0,Math.floor((Date.now()-t)/864e5))};
+  const ageTxt=n=>n==null?'':n===0?'heute':n===1?'seit gestern':n<14?'seit '+n+' Tagen':n<61?'seit '+Math.round(n/7)+' Wochen':'seit '+Math.round(n/30.4)+' Monaten';
+  const ageCls=n=>n==null?'':n>=180?' old':n>=90?' mid':'';
+  const PAL=['#c8382a','#3fa86a','#ffb020','#8c66c9','#e07030','#5a9af0','#d9478a','#1b7f5a'];
+  const hsh=t=>{let h=2166136261;for(const c of t)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+  const box=n=>{const c=PAL[hsh(n.toLowerCase())%PAL.length];const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+    return `<svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true">${R(0,1,10,9,'#0d2b4d')+R(1,2,8,7,'#ffffff')+R(2,3,6,5,c)+R(2,4,6,1,'#fff6c7')+R(1,1,8,1,'#bfe9ff')+R(3,0,1,1,'#bfe9ff')+R(7,0,1,1,'#bfe9ff')+R(8,2,1,1,'#bfe9ff')}</svg>`};
 
-if(!hasNfc||window.top!==window.self){
-  $("nfcState").textContent="NFC steht hier nicht zur Verfügung (nur Chrome auf Android, Seite muss direkt per HTTPS geöffnet sein).";
-  ["scan","wipe","save"].forEach(function(i){$(i).disabled=true});
-}else{$("nfcState").textContent="NFC bereit. Tag ans Handy halten, sobald du dazu aufgefordert wirst."}
+  /* NFC: Web NFC geht nur in Chrome auf Android und nur, wenn die Seite NFC darf */
+  const hasApi='NDEFReader' in window;
+  let nfcBlocked=false;
+  try{const pp=document.permissionsPolicy||document.featurePolicy;if(hasApi&&pp&&typeof pp.allowsFeature==='function'&&!pp.allowsFeature('nfc'))nfcBlocked=true}catch(_){}
+  const nfcOn=()=>hasApi&&!nfcBlocked;
+  function nfcUi(){
+    $('frScan').disabled=$('frWipe').disabled=$('frSaveTag').disabled=!nfcOn();
+    $('frAlt').hidden=!(hasApi&&nfcBlocked);
+    $('frNfcState').textContent=!hasApi?'NFC gibt es nur in Chrome auf Android-Geräten. Hier kannst du die Liste ansehen und bearbeiten.':nfcBlocked?'':'NFC bereit. Tag ans Gerät halten, sobald du dazu aufgefordert wirst.';
+    draw()}
+  function nfcFail(e,what){const n=e&&e.name;
+    if(n==='NotAllowedError'||n==='SecurityError'||n==='NotSupportedError'){
+      if(/top-level|frame|policy|not allowed in this document/i.test(errt(e))||n==='SecurityError'){nfcBlocked=true;nfcUi();msg('NFC ist in dieser Ansicht gesperrt – siehe Hinweis bei „NFC-Tags“.','err');return}
+      msg(what+': NFC-Berechtigung wurde nicht erteilt.','err');return}
+    if(n==='AbortError'){msg(what+' abgebrochen.');return}
+    msg(what+' fehlgeschlagen: '+errt(e),'err')}
+  const payload=x=>[x.id,x.name,x.label||'',x.date||''].join('|');
+  async function writeTag(x){
+    try{msg('Tag ans Gerät halten …');await new NDEFReader().write({records:[{recordType:'text',data:payload(x)}]});msg('Tag beschrieben: '+x.name,'ok')}
+    catch(e){nfcFail(e,'Schreiben')}}
+  function copyTxt(t){
+    const fb=()=>{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok};
+    const done=ok=>msg(ok?'Tag-Text kopiert – jetzt in NFC Tools einfügen und auf den Tag schreiben.':'Kopieren ging nicht. Text: '+t,ok?'ok':'err');
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>done(true),()=>done(fb()));else done(fb())}
 
-function msg(t,c){const m=$("msg");m.textContent=t;m.className=c||""}
-function fmt(d){if(!d)return"";const p=d.split("-");return p.length===3?p[2]+"."+p[1]+"."+p[0]:d}
-function newId(){return "g"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
-function errt(e){return e&&e.message?e.message:String(e)}
+  /* Liste */
+  function drawSort(){const S=[['old','Älteste zuerst'],['new','Neueste zuerst'],['az','A–Z']];
+    $('frSort').innerHTML=S.map(([k,l])=>`<button type="button" data-frs="${k}" aria-pressed="${k===sortBy}">${esc(l)}</button>`).join('')}
+  function stats(){
+    const n=items.length;if(!n){$('frStats').innerHTML='';return}
+    const ds=items.map(x=>days(x.date)).filter(v=>v!=null),old=ds.filter(v=>v>=180).length,mx=ds.length?Math.max(...ds):null;
+    $('frStats').innerHTML=`<span>❄ <b>${n}</b> ${n===1?'Gericht':'Gerichte'} im Eis</span>${mx!=null?`<span>ältestes ${esc(ageTxt(mx))}</span>`:''}${old?`<span>⚠ <b>${old}</b> länger als ein halbes Jahr drin</span>`:''}`}
+  function draw(){
+    stats();
+    const raw=$('frQ').value.trim();let q=raw.toLowerCase(),only=null;
+    if(raw.includes('|')){const id=raw.split('|')[0].trim();const f=items.find(x=>x.id===id);if(f){only=f.id;if(hl!==f.id){hl=f.id;msg('Gefunden: '+f.name+(f.date?' ('+fmt(f.date)+')':''),'ok')}}else{q=(raw.split('|')[1]||'').toLowerCase()}}
+    const L=$('frList');
+    let v=items.filter(x=>only?x.id===only:(x.name+' '+(x.label||'')).toLowerCase().includes(q));
+    v.sort(sortBy==='az'?(a,b)=>a.name.localeCompare(b.name,'de'):sortBy==='new'?(a,b)=>(a.date||'')<(b.date||'')?1:(a.date||'')>(b.date||'')?-1:b.created-a.created:(a,b)=>(a.date||'')<(b.date||'')?-1:(a.date||'')>(b.date||'')?1:a.created-b.created);
+    if(!v.length){L.innerHTML=`<div class="frMu">${items.length?'Nichts gefunden.':'Noch keine Einträge.'}</div>`;return}
+    L.innerHTML=v.map(x=>{const n=days(x.date);
+      const tagBtn=nfcOn()?`<button class="fzBtn s sm" type="button" data-frw="${esc(x.id)}">Tag schreiben</button>`:'';
+      return `<div class="frRow${x.id===hl?' hl':''}" data-id="${esc(x.id)}">${box(x.name)}<div><b>${esc(x.name)}</b><div class="frMeta">${esc(fmt(x.date))}${x.label?' · '+esc(x.label):''}</div>${n!=null?`<span class="frAge${ageCls(n)}">${esc(ageTxt(n))}</span>`:''}</div>
+        <div class="frActs">${tagBtn}<button class="fzBtn d sm" type="button" data-frdel="${esc(x.id)}">Löschen</button></div></div>`}).join('')}
+  $('frQ').oninput=()=>{if(!$('frQ').value.includes('|'))hl=null;draw()};
+  $('frSort').onclick=e=>{const b=e.target.closest('[data-frs]');if(!b)return;sortBy=b.dataset.frs;try{localStorage.setItem('planer_frSort',sortBy)}catch(_){}drawSort();draw()};
+  $('frList').onclick=async e=>{const g=a=>e.target.closest('['+a+']');let b;
+    if(b=g('data-frw')){const x=items.find(i=>i.id===b.dataset.frw);if(x)writeTag(x)}
+    else if(b=g('data-frc')){const x=items.find(i=>i.id===b.dataset.frc);if(x)copyTxt(payload(x))}
+    else if(b=g('data-frdel')){const x=items.find(i=>i.id===b.dataset.frdel);if(!x||!uid)return;
+      if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Sicher?';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent='Löschen'}},3500);return}
+      try{await del(x.id);msg('„'+x.name+'“ aus der Liste gelöscht.','ok')}catch(err){msg('Löschen fehlgeschlagen: '+errt(err),'err')}}};
 
-/* Firebase */
-if(firebaseConfig.projectId.indexOf("HIER")===0){
-  $("loginInfo").textContent="Firebase ist noch nicht eingerichtet: Trage zuerst deine Werte im Abschnitt firebaseConfig der Datei ein.";
-  $("signin").disabled=true;
-}else{
-  const fb=initializeApp(firebaseConfig);
-  auth=getAuth(fb);db=getFirestore(fb);
-  onAuthStateChanged(auth,function(u){
+  /* Speichern */
+  async function put(it){await setDoc(doc(db,'users',uid,'gerichte',it.id),{name:it.name,label:it.label||'',date:it.date||'',created:it.created||Date.now()})}
+  async function del(id){await deleteDoc(doc(db,'users',uid,'gerichte',id))}
+  async function saveEntry(withTag){
+    if(!uid){msg('Bitte zuerst anmelden.','err');return}
+    const name=$('frN').value.trim();if(!name){msg('Bitte einen Namen eingeben.','err');$('frN').focus();return}
+    const it={id:newId(),name:name.slice(0,80),label:$('frB').value.trim().slice(0,120),date:$('frD').value,created:Date.now()};
+    try{await put(it)}catch(e){msg('Speichern fehlgeschlagen: '+errt(e),'err');return}
+    $('frN').value='';$('frB').value='';
+    if(withTag&&nfcOn())await writeTag(it);else msg('Gespeichert.','ok')}
+  $('frForm').onsubmit=e=>{e.preventDefault();saveEntry(false)};
+  $('frSaveTag').onclick=()=>saveEntry(true);
+
+  /* Tag scannen / leeren */
+  let scanner=null;
+  $('frScan').onclick=async()=>{
+    try{msg('Tag ans Gerät halten …');
+      if(!scanner){scanner=new NDEFReader();
+        scanner.onreading=ev=>{let txt='';for(const r of ev.message.records)if(r.recordType==='text'){try{txt=new TextDecoder(r.encoding||'utf-8').decode(r.data)}catch(_){}}
+          if(!txt){msg('Tag ist leer oder enthält keinen Text.');return}
+          const p=txt.split('|');hl=p[0];$('frQ').value='';draw();
+          const f=items.find(x=>x.id===hl);
+          msg(f?'Gefunden: '+f.name+(f.date?' ('+fmt(f.date)+')':''):'Tag: '+(p[1]||txt)+' – nicht in der Liste.','ok');
+          const row=$('frList').querySelector('.frRow.hl');if(row)row.scrollIntoView({block:'center',behavior:'smooth'})};
+        scanner.onreadingerror=()=>msg('Tag konnte nicht gelesen werden.','err')}
+      await scanner.scan()}
+    catch(e){scanner=null;nfcFail(e,'Scannen')}};
+  $('frWipe').onclick=async()=>{
+    try{msg('Tag zum Leeren ans Gerät halten …');await new NDEFReader().write({records:[{recordType:'empty'}]});msg('Tag geleert.','ok')}
+    catch(e){nfcFail(e,'Leeren')}};
+
+  /* Notfall-Backup (gleiches Format wie die alte Gefrierliste) */
+  $('frExp').onclick=async()=>{
+    if(!items.length){bmsg('Die Liste ist leer – nichts zu sichern.','err');return}
+    const data={app:'gefrierliste',version:1,exported:new Date().toISOString(),gerichte:items.map(x=>({id:x.id,name:x.name,label:x.label||'',date:x.date||'',created:x.created||null}))};
+    const txt=JSON.stringify(data,null,2),name='gefrierliste-backup-'+today()+'.json';
+    try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);bmsg('Backup mit '+items.length+' Einträgen heruntergeladen (Ordner „Downloads“).','ok')}
+    catch(_){bmsg('Download wird hier nicht unterstützt.','err')}};
+  let pend=null;
+  $('frImp').onclick=()=>{
+    if(pend){const list=pend;pend=null;$('frImp').textContent='Backup einspielen';restore(list);return}
+    $('frImpFile').value='';$('frImpFile').click()};
+  $('frImpFile').onchange=async function(){
+    const f=this.files&&this.files[0];if(!f)return;let list;
+    try{const o=JSON.parse(await f.text());list=Array.isArray(o)?o:o.gerichte;if(!Array.isArray(list))throw new Error('Datei enthält keine Gefrierliste.')}
+    catch(e){bmsg('Backup konnte nicht gelesen werden: '+errt(e),'err');return}
+    list=list.filter(x=>x&&typeof x.name==='string'&&x.name.trim());
+    if(!list.length){bmsg('Im Backup sind keine Einträge.','err');return}
+    const known=new Set(items.map(x=>x.id));const neu=list.filter(x=>!x.id||!known.has(x.id));
+    if(!neu.length){bmsg('Alle '+list.length+' Einträge aus dem Backup sind schon in der Liste.','ok');return}
+    pend=neu;$('frImp').textContent=neu.length+' wiederherstellen?';bmsg('Zum Bestätigen nochmal tippen.');
+    setTimeout(()=>{if(pend===neu){pend=null;$('frImp').textContent='Backup einspielen';bmsg('')}},8000)};
+  async function restore(neu){
+    if(!uid){bmsg('Bitte zuerst anmelden.','err');return}
+    let ok=0;
+    for(const x of neu){
+      const id=typeof x.id==='string'&&ID.test(x.id)?x.id:newId();
+      try{await put({id,name:x.name.trim().slice(0,80),label:String(x.label||'').slice(0,120),date:/^\d{4}-\d{2}-\d{2}$/.test(x.date||'')?x.date:'',created:Number(x.created)||Date.now()});ok++;bmsg('Stelle wieder her: '+ok+'/'+neu.length+' …')}
+      catch(e){bmsg('Fehler nach '+ok+' Einträgen: '+errt(e),'err');return}}
+    bmsg(ok+' Einträge wiederhergestellt.','ok')}
+
+  drawSort();nfcUi();
+  /* Firebase */
+  const fb=initializeApp(firebaseConfig);const auth=getAuth(fb),db=getFirestore(fb);let uid=null,unsub=null;
+  onAuthStateChanged(auth,u=>{
     if(unsub){unsub();unsub=null}
-    if(u){
-      uid=u.uid;
-      $("login").classList.add("hide");$("app").classList.remove("hide");
-      $("who").textContent="Angemeldet als "+(u.email||"Google-Konto");
-      unsub=onSnapshot(collection(db,"users",uid,"gerichte"),function(s){
-        items=s.docs.map(function(d){const o=d.data();o.id=d.id;return o});render();
-      },function(e){msg("Liste konnte nicht geladen werden: "+errt(e),"err")});
-    }else{
-      uid=null;items=[];
-      $("login").classList.remove("hide");$("app").classList.add("hide");
-    }
-  });
-  $("signin").onclick=async function(){
-    try{await signInWithPopup(auth,new GoogleAuthProvider())}
-    catch(e){$("loginInfo").textContent="Anmeldung fehlgeschlagen: "+errt(e)}
-  };
-  $("signout").onclick=function(){signOut(auth)};
-}
+    if(u){uid=u.uid;$('login').hidden=true;$('app').hidden=false;$('who').textContent='Angemeldet als '+(u.email||'Google-Konto');
+      unsub=onSnapshot(collection(db,'users',uid,'gerichte'),s=>{
+        items=s.docs.map(d=>{const x=d.data()||{};return{id:d.id,name:String(x.name||'Ohne Namen'),label:String(x.label||''),date:String(x.date||''),created:Number(x.created)||0}});draw()},
+        e=>msg('Liste konnte nicht geladen werden: '+errt(e),'err'))}
+    else{uid=null;items=[];draw();$('login').hidden=false;$('app').hidden=true}});
+  $('signin').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){$('loginInfo').textContent='Anmeldung fehlgeschlagen: '+errt(e)}};
+  $('signout').onclick=()=>signOut(auth);
 
-async function put(it){
-  await setDoc(doc(db,"users",uid,"gerichte",it.id),{name:it.name,label:it.label,date:it.date,created:it.created});
-}
-async function del(id){await deleteDoc(doc(db,"users",uid,"gerichte",id))}
-
-function render(){
-  const q=$("q").value.toLowerCase(),L=$("list");L.textContent="";
-  const v=items.filter(function(x){return(x.name+" "+(x.label||"")).toLowerCase().indexOf(q)>-1})
-    .sort(function(a,b){return(a.date||"")<(b.date||"")?-1:1});
-  if(!v.length){const e=document.createElement("div");e.className="mu";e.textContent="Noch keine Einträge.";L.appendChild(e);return}
-  v.forEach(function(x){
-    const r=document.createElement("div");r.className="row"+(x.id===hl?" hl":"");
-    const a=document.createElement("div");
-    const t=document.createElement("strong");t.textContent=x.name;a.appendChild(t);
-    const m=document.createElement("div");m.className="mu";
-    m.textContent=fmt(x.date)+(x.label?" · "+x.label:"");a.appendChild(m);
-    const b=document.createElement("div");b.className="acts";
-    if(hasNfc&&window.top===window.self){
-      const w=document.createElement("button");w.className="s";w.textContent="Tag schreiben";
-      w.onclick=function(){writeTag(x)};b.appendChild(w);
-    }
-    const d=document.createElement("button");d.className="d";d.textContent="Löschen";
-    d.onclick=async function(){if(confirm("„"+x.name+"“ aus der Liste löschen?")){try{await del(x.id)}catch(e){msg("Löschen fehlgeschlagen: "+errt(e),"err")}}};
-    b.appendChild(d);
-    r.appendChild(a);r.appendChild(b);L.appendChild(r);
-  });
-}
-
-/* NFC */
-function payload(x){return[x.id,x.name,x.label||"",x.date||""].join("|")}
-async function writeTag(x){
-  try{
-    msg("Tag ans Gerät halten …");
-    await new NDEFReader().write({records:[{recordType:"text",data:payload(x)}]});
-    msg("Tag beschrieben: "+x.name,"ok");
-  }catch(e){msg("Schreiben fehlgeschlagen: "+errt(e),"err")}
-}
-async function saveEntry(withTag){
-  const name=$("n").value.trim();
-  if(!name){msg("Bitte einen Namen eingeben.","err");return}
-  const it={id:newId(),name:name,label:$("b").value.trim(),date:$("d").value,created:Date.now()};
-  try{await put(it)}catch(e){msg("Speichern fehlgeschlagen: "+errt(e),"err");return}
-  $("n").value="";$("b").value="";
-  if(withTag)await writeTag(it);else msg("Gespeichert.","ok");
-}
-$("save").onclick=function(){saveEntry(true)};
-$("saveOnly").onclick=function(){saveEntry(false)};
-$("q").oninput=render;
-
-/* Notfall-Backup */
-function bmsg(t,c){const m=$("bmsg");m.textContent=t;m.className=c||"mu"}
-$("exp").onclick=function(){
-  if(!items.length){bmsg("Die Liste ist leer – nichts zu sichern.","err");return}
-  const data={app:"gefrierliste",version:1,exported:new Date().toISOString(),
-    gerichte:items.map(function(x){return{id:x.id,name:x.name,label:x.label||"",date:x.date||"",created:x.created||null}})};
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);
-  a.download="gefrierliste-backup-"+new Date().toISOString().slice(0,10)+".json";
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
-  bmsg("Backup mit "+items.length+" Einträgen heruntergeladen (Ordner „Downloads“).","ok");
-};
-$("imp").onclick=function(){$("impFile").value="";$("impFile").click()};
-$("impFile").onchange=async function(){
-  const f=this.files&&this.files[0];if(!f)return;
-  let list;
-  try{
-    const o=JSON.parse(await f.text());
-    list=Array.isArray(o)?o:o.gerichte;
-    if(!Array.isArray(list))throw new Error("Datei enthält keine Gefrierliste.");
-  }catch(e){bmsg("Backup konnte nicht gelesen werden: "+errt(e),"err");return}
-  list=list.filter(function(x){return x&&typeof x.name==="string"&&x.name.trim()});
-  if(!list.length){bmsg("Im Backup sind keine Einträge.","err");return}
-  const known={};items.forEach(function(x){known[x.id]=1});
-  const neu=list.filter(function(x){return !x.id||!known[x.id]});
-  if(!neu.length){bmsg("Alle "+list.length+" Einträge aus dem Backup sind schon in der Liste.","ok");return}
-  if(!confirm(neu.length+" Einträge aus dem Backup wiederherstellen?"))return;
-  let ok=0;
-  for(const x of neu){
-    try{await put({id:x.id||newId(),name:x.name.trim(),label:x.label||"",date:x.date||"",created:x.created||Date.now()});ok++}
-    catch(e){bmsg("Fehler nach "+ok+" Einträgen: "+errt(e),"err");return}
-  }
-  bmsg(ok+" Einträge wiederhergestellt.","ok");
-};
-
-$("wipe").onclick=async function(){
-  try{
-    msg("Tag zum Leeren ans Gerät halten …");
-    await new NDEFReader().write({records:[{recordType:"empty"}]});
-    msg("Tag geleert (leere NDEF-Nachricht geschrieben).","ok");
-  }catch(e){msg("Leeren fehlgeschlagen: "+errt(e),"err")}
-};
-$("scan").onclick=async function(){
-  try{
-    msg("Tag ans Gerät halten …");
-    const sc=new NDEFReader();
-    await sc.scan();
-    sc.onreading=function(ev){
-      let txt="";
-      ev.message.records.forEach(function(r){
-        if(r.recordType==="text"){txt=new TextDecoder(r.encoding||"utf-8").decode(r.data)}
-      });
-      if(!txt){msg("Tag ist leer oder enthält keinen Text.");return}
-      const p=txt.split("|");hl=p[0];render();
-      const f=items.find(function(x){return x.id===hl});
-      msg(f?"Gefunden: "+f.name+" ("+fmt(f.date)+")":"Tag: "+(p[1]||txt)+" – nicht in der Liste.","ok");
-    };
-    sc.onreadingerror=function(){msg("Tag konnte nicht gelesen werden.","err")};
-  }catch(e){msg("Scannen fehlgeschlagen: "+errt(e),"err")}
-};
 </script>
 </body>
 </html>

@@ -177,7 +177,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
   /* NFC: Web NFC geht nur in Chrome auf Android und nur, wenn die Seite NFC darf */
   const hasApi='NDEFReader' in window;
   let nfcBlocked=false;
-  try{const pp=document.permissionsPolicy||document.featurePolicy;if(hasApi&&pp&&typeof pp.allowsFeature==='function'&&!pp.allowsFeature('nfc'))nfcBlocked=true}catch(_){}
+  try{if(hasApi&&window.top!==window.self)nfcBlocked=true}catch(_){nfcBlocked=true}
   const nfcOn=()=>hasApi&&!nfcBlocked;
   function nfcUi(){
     $('frScan').disabled=$('frWipe').disabled=$('frSaveTag').disabled=!nfcOn();
